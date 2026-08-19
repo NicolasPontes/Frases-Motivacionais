@@ -21,6 +21,7 @@ def obter_frase():
         return ("Continue avançando, mesmo que devagar.","Mensagem local")
 
 
+
 def traduzir_frase(frase, idioma_destino):
     try:
         frase_traduzida = GoogleTranslator(source='auto', target=idioma_destino).translate(frase)
@@ -28,9 +29,11 @@ def traduzir_frase(frase, idioma_destino):
     except Exception:
         return frase  # Retorna a frase original se houver um erro na tradução
 
+
 def exibir_frase():
 
     frase,autor = obter_frase()
+    frase = traduzir_frase(frase, 'pt')  # Traduz para português
     agora = datetime.now()
 
     print("\n" + "-"*50)
@@ -44,7 +47,7 @@ def exibir_frase():
     else:
         print("Boa noite! Aqui está sua frase do dia:")
 
-    print("\nFrase do Momento: \n")
+    print("\nFrase do Momento:")
     print(f"\n{frase}\n- {autor}")
 
     print("\n" + "-"*50)
