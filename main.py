@@ -1,9 +1,12 @@
 import requests
+from deep_translator import GoogleTranslator
 from datetime import datetime
 
 def obter_frase():
     try:
-        resposta = requests.get("https://api.quotable.io/random",timeout=5)
+        resposta = requests.get("https://zenquotes.io/api/random",timeout=5)  # Desativa a verificação SSL
+
+        resposta.raise_for_status()  # Levanta um erro se a resposta não for bem-sucedida
 
         dados = resposta.json()[0]
 
@@ -12,8 +15,18 @@ def obter_frase():
 
         return frase, autor
 
-    except Exception:
+    except Exception as Erro:
+        print(f"Erro ao obter a frase: {Erro}")
+
         return ("Continue avançando, mesmo que devagar.","Mensagem local")
+
+
+def traduzir_frase(frase, idioma_destino):
+    try:
+        frase_traduzida = GoogleTranslator(source='auto', target=idioma_destino).translate(frase)
+        return frase_traduzida
+    except Exception:
+        return frase  # Retorna a frase original se houver um erro na tradução
 
 def exibir_frase():
 
